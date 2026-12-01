@@ -25,7 +25,14 @@ label{display:block;color:var(--muted);font-size:12px;margin:11px 0 5px}input,se
 .progress{height:9px;background:#2b2b30;border-radius:99px;overflow:hidden;margin:8px 0}.progress>i{display:block;height:100%;background:#ddd;border-radius:99px}
 .goal{padding:13px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}.goal-top{display:flex;justify-content:space-between;gap:8px}.goal-top strong{font-size:14px}.goal .progress>i{background:var(--green)}
 .barline{display:grid;grid-template-columns:90px 1fr 85px;gap:8px;align-items:center;margin:10px 0;font-size:11px}.track{height:8px;background:#29292e;border-radius:99px;overflow:hidden}.fill{height:100%;background:#ddd;border-radius:99px}
-.tableline{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:#666;font-size:11px;margin-top:26px}
+.tableline{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.analytics-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}.analytics-head select{width:auto;min-width:160px}
+.analytics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:13px}.analytics-grid .card{padding:14px}.metric-change{font-size:11px;color:var(--muted);margin-top:5px}
+.analytics-two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:13px;margin-bottom:13px}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:5px 0 13px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.income-dot{background:var(--green)}.expense-dot{background:var(--red)}
+.month-chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;align-items:end;min-height:175px;padding-top:10px}.month-col{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}.month-bars{height:125px;width:100%;display:flex;align-items:end;justify-content:center;gap:4px;border-bottom:1px solid var(--line);padding:0 2px}.month-bar{width:min(34%,22px);min-height:2px;border-radius:5px 5px 0 0}.month-bar.income{background:var(--green)}.month-bar.expense{background:var(--red)}.month-label{font-size:10px;color:var(--muted)}.category-row{display:grid;grid-template-columns:minmax(75px,1fr) 2fr auto;gap:9px;align-items:center;margin:13px 0;font-size:11px}.category-track{height:8px;background:#29292e;border-radius:99px;overflow:hidden}.category-fill{height:100%;background:#ddd;border-radius:99px}.insight{padding:12px;border:1px solid var(--line);border-radius:12px;background:#101012;margin-top:12px}.insight strong{display:block;margin-bottom:4px}.insight p{margin:0;color:var(--muted);font-size:12px}
+@media(max-width:760px){.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-two{grid-template-columns:1fr}}
+@media(max-width:390px){.month-chart{gap:4px}.month-bars{gap:2px}.category-row{grid-template-columns:75px 1fr auto;gap:6px}}
+footer{text-align:center;color:#666;font-size:11px;margin-top:26px}
 @media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.two,.bottom{grid-template-columns:1fr}.account-grid{grid-template-columns:repeat(2,1fr)}.wrap{padding:17px 12px 40px}.card,.panel{padding:13px}}
 @media(max-width:390px){.account-grid{grid-template-columns:1fr 1fr}.barline{grid-template-columns:72px 1fr 72px}.amount{font-size:18px}}
 </style></head>
@@ -39,7 +46,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:11px 0 5px}input,se
 <div class="card"><div class="kicker">SISA ANGGARAN BULAN INI</div><div class="amount" id="budgetLeft">Belum diatur</div></div>
 </div>
 <nav class="tabs">
-<button class="btn tab active" data-tab="overview">Overview</button><button class="btn tab" data-tab="transactions">Transaksi</button><button class="btn tab" data-tab="accounts">Rekening & saldo</button><button class="btn tab" data-tab="goals">Target tabungan</button><button class="btn tab" data-tab="budget">Anggaran</button><button class="btn tab" data-tab="wealth">Kekayaan</button>
+<button class="btn tab active" data-tab="overview">Overview</button><button class="btn tab" data-tab="transactions">Transaksi</button><button class="btn tab" data-tab="accounts">Rekening & saldo</button><button class="btn tab" data-tab="goals">Target tabungan</button><button class="btn tab" data-tab="budget">Anggaran</button><button class="btn tab" data-tab="analytics">Analytics</button><button class="btn tab" data-tab="wealth">Kekayaan</button>
 </nav>
 <section class="section active" id="overview">
 <div class="two">
@@ -70,6 +77,22 @@ label{display:block;color:var(--muted);font-size:12px;margin:11px 0 5px}input,se
 </section>
 <section class="section" id="goals"><div class="two"><div class="panel"><h2 id="goalFormTitle">Buat target tabungan</h2><form id="goalForm"><label>Nama target</label><input id="goalName" placeholder="Contoh: Dana darurat" required maxlength="50"><label>Target nominal (Rp)</label><input id="goalTarget" type="number" min="1" placeholder="1000000" required><label>Sudah terkumpul (Rp)</label><input id="goalSaved" type="number" min="0" value="0"><button class="btn primary full" id="saveGoal">Tambah target</button><button type="button" class="btn full" id="cancelGoal" hidden>Batal edit</button></form><p class="note">Progress target dicatat terpisah dari saldo akun. Saat uang benar-benar disisihkan, catat juga perpindahannya sesuai cara pencatatanmu.</p></div><div class="panel"><h2>Target-targetmu</h2><div id="goalList"></div></div></div></section>
 <section class="section" id="budget"><div class="two"><div class="panel"><h2>Anggaran bulanan</h2><form id="budgetForm"><label>Batas pengeluaran per bulan (Rp)</label><input id="budgetAmount" type="number" min="1" placeholder="Contoh: 1500000" required><button class="btn primary full">Simpan anggaran</button></form><p class="note">Anggaran berlaku untuk bulan berjalan. Pengeluaran dihitung dari seluruh transaksi bertipe pengeluaran.</p></div><div class="panel"><h2>Pemakaian anggaran</h2><div id="budgetStatus"></div></div></div></section>
+<section class="section" id="analytics">
+<div class="panel">
+<div class="analytics-head"><div><h2 style="margin-bottom:3px">Dashboard analytics</h2><div class="meta">Gambaran arus uang berdasarkan transaksi yang kamu catat.</div></div><select id="analyticsMonth" aria-label="Pilih periode analitik"></select></div>
+<div class="analytics-grid">
+<div class="card"><div class="kicker">TOTAL PEMASUKAN</div><div class="amount green" id="analyticsIncome">Rp0</div><div class="metric-change" id="analyticsIncomeNote">Periode terpilih</div></div>
+<div class="card"><div class="kicker">TOTAL PENGELUARAN</div><div class="amount red" id="analyticsExpense">Rp0</div><div class="metric-change" id="analyticsExpenseNote">Periode terpilih</div></div>
+<div class="card"><div class="kicker">ARUS KAS BERSIH</div><div class="amount" id="analyticsNet">Rp0</div><div class="metric-change">Pemasukan dikurangi pengeluaran</div></div>
+<div class="card"><div class="kicker">TINGKAT MENABUNG</div><div class="amount" id="analyticsSavingRate">—</div><div class="metric-change">Dari pemasukan periode ini</div></div>
+</div>
+<div class="analytics-two">
+<div class="panel"><h2>Pemasukan vs pengeluaran</h2><div class="chart-legend"><span><i class="legend-dot income-dot"></i>Pemasukan</span><span><i class="legend-dot expense-dot"></i>Pengeluaran</span></div><div id="analyticsMonthlyChart"></div><p class="note">Perbandingan enam bulan terakhir. Tinggi batang mengikuti nilai transaksi.</p></div>
+<div class="panel"><h2>Pengeluaran berdasarkan kategori</h2><div id="analyticsCategories"></div><div class="insight" id="analyticsInsight"><strong>Insight keuangan</strong><p>Catat transaksi untuk mulai melihat pola keuanganmu.</p></div></div>
+</div>
+<div class="panel"><h2>Ringkasan periode</h2><div id="analyticsSummary"></div></div>
+</div>
+</section>
 <section class="section" id="wealth"><div class="bottom"><div class="panel"><h2>Perkembangan kekayaan</h2><p class="note">Estimasi saldo total di akhir setiap bulan, dihitung dari saldo awal akun dan transaksi yang tercatat.</p><div id="wealthChart"></div></div><div class="panel"><h2>Ringkasan pengeluaran bulan ini</h2><div id="categoryChart"></div></div></div><div class="panel" style="margin-top:13px"><h2>Rekap enam bulan terakhir</h2><div id="monthlyReport"></div></div></section>
 <footer>RICO FINANCE · Data tersimpan secara lokal di browser perangkat ini.</footer>
 </div>
@@ -85,7 +108,7 @@ let tx=Array.isArray(data.tx)?data.tx:[], accountNames=Array.isArray(data.accoun
 // Jaga kompatibilitas: akun lama yang masih dipakai transaksi tetap dimasukkan.
 tx.forEach(t=>{if(t.account&&!accountNames.includes(t.account))accountNames.push(t.account)});
 accountNames.forEach(a=>{if(openings[a]===undefined)openings[a]=0});
-let kind='income', editTxId=null, editGoalId=null;
+let kind='income', editTxId=null, editGoalId=null, analyticsMonth=mk(today());
 function persist(){localStorage.setItem('ricoFinanceV2',JSON.stringify({version:3,tx,accounts:accountNames,transfers,openings,goals,budget}))}
 function accountBalance(a){let activity=tx.filter(t=>t.account===a).reduce((s,t)=>s+(t.kind==='income'?Number(t.amount):-Number(t.amount)),0);let moved=transfers.reduce((s,t)=>s+(t.to===a?Number(t.amount):0)-(t.from===a?Number(t.amount):0),0);return (Number(openings[a])||0)+activity+moved}
 function total(){return accountNames.reduce((s,a)=>s+accountBalance(a),0)}
@@ -123,10 +146,28 @@ function renderCharts(){let curr=monthTx(),groups={};curr.filter(t=>t.kind==='ex
 let now=new Date(),keys=[];for(let i=5;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1);keys.push(d.toLocaleDateString('en-CA').slice(0,7))}
 let openingTotal=accountNames.reduce((s,a)=>s+(Number(openings[a])||0),0),vals=keys.map(k=>{let end=new Date(Number(k.slice(0,4)),Number(k.slice(5,7)),0,23,59,59);let bal=openingTotal+tx.filter(t=>new Date(t.date+'T23:59:59')<=end).reduce((s,t)=>s+(t.kind==='income'?t.amount:-t.amount),0);return {k,bal}}),hi=Math.max(1,...vals.map(v=>Math.max(0,v.bal)));$('wealthChart').innerHTML=vals.map(v=>`<div class="barline" style="grid-template-columns:70px 1fr 88px"><span>${new Date(v.k+'-02').toLocaleDateString('id-ID',{month:'short'})}</span><div class="track"><div class="fill" style="width:${Math.max(0,v.bal)/hi*100}%"></div></div><b>${money(v.bal)}</b></div>`).join('');
 $('monthlyReport').innerHTML=keys.map(k=>{let a=tx.filter(t=>mk(t.date)===k);return `<div class="tableline"><span>${new Date(k+'-02').toLocaleDateString('id-ID',{month:'long',year:'numeric'})}<div class="meta">Masuk ${money(sum(a,'income'))} · Keluar ${money(sum(a,'expense'))}</div></span><b>${money(sum(a,'income')-sum(a,'expense'))}</b></div>`}).join('')}
-function render(){let mt=monthTx(),inc=sum(mt,'income'),out=sum(mt,'expense');$('totalBalance').textContent=money(total());$('monthIncome').textContent=money(inc);$('monthExpense').textContent=money(out);renderTransactions();renderAccounts();renderGoals();renderBudget();renderCharts()}
+function monthLabel(key,year=true){return new Date(key+'-02T00:00:00').toLocaleDateString('id-ID',{month:'long',...(year?{year:'numeric'}:{})})}
+function renderAnalytics(){
+ const months=[...new Set([mk(today()),...tx.map(t=>mk(t.date))])].sort().reverse();
+ if(!months.includes(analyticsMonth))analyticsMonth=mk(today());
+ $('analyticsMonth').innerHTML=months.map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join('');$('analyticsMonth').value=analyticsMonth;
+ const selected=tx.filter(t=>mk(t.date)===analyticsMonth),income=sum(selected,'income'),expense=sum(selected,'expense'),net=income-expense,rate=income>0?net/income*100:null;
+ $('analyticsIncome').textContent=money(income);$('analyticsExpense').textContent=money(expense);$('analyticsNet').textContent=money(net);$('analyticsNet').className='amount '+(net>=0?'green':'red');$('analyticsSavingRate').textContent=rate===null?'—':rate.toFixed(1)+'%';$('analyticsSavingRate').className='amount '+(rate===null?'':rate>=0?'green':'red');
+ $('analyticsIncomeNote').textContent=selected.filter(t=>t.kind==='income').length+' transaksi';$('analyticsExpenseNote').textContent=selected.filter(t=>t.kind==='expense').length+' transaksi';
+ const keys=[];const now=new Date();for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);keys.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}
+ const vals=keys.map(k=>{const a=tx.filter(t=>mk(t.date)===k);return {k,inc:sum(a,'income'),out:sum(a,'expense')}}),max=Math.max(1,...vals.flatMap(v=>[v.inc,v.out]));
+ $('analyticsMonthlyChart').innerHTML=`<div class="month-chart">${vals.map(v=>`<div class="month-col"><div class="month-bars"><div class="month-bar income" title="Pemasukan ${money(v.inc)}" style="height:${Math.max(v.inc?3:0,v.inc/max*100)}%"></div><div class="month-bar expense" title="Pengeluaran ${money(v.out)}" style="height:${Math.max(v.out?3:0,v.out/max*100)}%"></div></div><div class="month-label">${new Date(v.k+'-02T00:00:00').toLocaleDateString('id-ID',{month:'short'})}</div></div>`).join('')}</div>`;
+ const groups={};selected.filter(t=>t.kind==='expense').forEach(t=>groups[t.category]=(groups[t.category]||0)+Number(t.amount));const cats=Object.entries(groups).sort((a,b)=>b[1]-a[1]),maxCat=cats[0]?.[1]||1;
+ $('analyticsCategories').innerHTML=cats.length?cats.map(([name,value])=>`<div class="category-row"><span>${esc(name)}</span><div class="category-track"><div class="category-fill" style="width:${value/maxCat*100}%"></div></div><b>${money(value)}</b></div>`).join(''):'<div class="empty">Belum ada pengeluaran pada periode ini.</div>';
+ const top=cats[0],expenseShare=income>0?expense/income*100:null;let insight='Catat pemasukan dan pengeluaran secara rutin agar pola keuanganmu semakin jelas.';
+ if(top)insight=`Kategori pengeluaran terbesar adalah ${top[0]} sebesar ${money(top[1])}.`;if(income>0&&net<0)insight+=' Pengeluaranmu lebih besar daripada pemasukan pada periode ini.';else if(income>0&&net>=0)insight+=' Arus kas periode ini positif.';
+ $('analyticsInsight').innerHTML=`<strong>Insight keuangan</strong><p>${esc(insight)}</p>`;
+ $('analyticsSummary').innerHTML=`<div class="tableline"><span>Jumlah transaksi</span><b>${selected.length}</b></div><div class="tableline"><span>Rata-rata pengeluaran per transaksi</span><b>${money(selected.filter(t=>t.kind==='expense').length?expense/selected.filter(t=>t.kind==='expense').length:0)}</b></div><div class="tableline"><span>Selisih pemasukan dan pengeluaran</span><b class="${net>=0?'green':'red'}">${money(net)}</b></div>`;
+}
+function render(){let mt=monthTx(),inc=sum(mt,'income'),out=sum(mt,'expense');$('totalBalance').textContent=money(total());$('monthIncome').textContent=money(inc);$('monthExpense').textContent=money(out);renderTransactions();renderAccounts();renderGoals();renderBudget();renderCharts();renderAnalytics()}
 function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.tab));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
-$('incomeBtn').onclick=()=>setKind('income');$('expenseBtn').onclick=()=>setKind('expense');$('search').oninput=renderTransactions;$('monthFilter').onchange=renderTransactions;$('typeFilter').onchange=renderTransactions;$('date').value=today();
+$('analyticsMonth').onchange=()=>{analyticsMonth=$('analyticsMonth').value;renderAnalytics()};$('incomeBtn').onclick=()=>setKind('income');$('expenseBtn').onclick=()=>setKind('expense');$('search').oninput=renderTransactions;$('monthFilter').onchange=renderTransactions;$('typeFilter').onchange=renderTransactions;$('date').value=today();
 $('backup').onclick=()=>download('rico-finance-backup.json',JSON.stringify({version:3,tx,accounts:accountNames,transfers,openings,goals,budget},null,2),'application/json');
 $('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.tx)||!d.openings||!Array.isArray(d.goals))throw 0;if(confirm('Pulihkan backup? Data saat ini akan diganti.')){tx=d.tx;accountNames=Array.isArray(d.accounts)&&d.accounts.length?d.accounts:defaultAccountNames;tx.forEach(t=>{if(t.account&&!accountNames.includes(t.account))accountNames.push(t.account)});transfers=Array.isArray(d.transfers)?d.transfers:[];openings=d.openings;accountNames.forEach(a=>{if(openings[a]===undefined)openings[a]=0});goals=d.goals;budget=Number(d.budget)||0;persist();render()}}catch{alert('File backup tidak valid.')}e.target.value=''};
 $('export').onclick=()=>{let rows=[['Tanggal','Jenis','Keterangan','Kategori','Akun','Nominal'],...tx.map(t=>[t.date,t.kind==='income'?'Pemasukan':'Pengeluaran',t.desc,t.category,t.account,t.amount]),...transfers.map(t=>[t.date,'Transfer',t.note||'Transfer antar-dompet','Transfer',`${t.from} → ${t.to}`,t.amount])];download('rico-finance.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8')};
