@@ -2,7 +2,7 @@
   "id": "./",
   "name": "RICO FINANCE",
   "short_name": "RICO FINANCE",
-  "description": "Personal finance tracker dengan pemasukan, pengeluaran, saldo, anggaran, target tabungan, analytics, dan financial insights.",
+  "description": "Personal finance tracker untuk pemasukan, pengeluaran, saldo, anggaran, dan target tabungan.",
   "lang": "id-ID",
   "start_url": "./",
   "scope": "./",
