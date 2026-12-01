@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rico-finance-v3';
+const CACHE_NAME = 'rico-finance-v4';
 const APP_FILES = [
   './',
   './index.html',
