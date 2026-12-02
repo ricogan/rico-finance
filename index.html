@@ -36,30 +36,42 @@ footer{text-align:center;color:#666;font-size:11px;margin-top:26px}
 @media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.two,.bottom{grid-template-columns:1fr}.account-grid{grid-template-columns:repeat(2,1fr)}.wrap{padding:17px 12px 40px}.card,.panel{padding:13px}}
 @media(max-width:390px){.account-grid{grid-template-columns:1fr 1fr}.barline{grid-template-columns:72px 1fr 72px}.amount{font-size:18px}}
 
-/* RICO AI preview */
-.ai-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:13px;align-items:start}.ai-chat{display:flex;flex-direction:column;min-height:520px}.ai-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--line)}.ai-brand{display:flex;align-items:center;gap:10px}.ai-avatar{width:38px;height:38px;border-radius:13px;background:#25252b;display:grid;place-items:center;font-weight:900;color:var(--green);letter-spacing:-1px}.ai-status{font-size:11px;color:var(--muted)}.ai-status:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#e3bd75;margin-right:6px}.ai-mode{display:flex;gap:7px;margin:13px 0}.ai-mode button{border:1px solid var(--line);background:#101012;color:var(--muted);border-radius:99px;padding:7px 12px;font-size:12px}.ai-mode button.active{background:#eee;color:#111;border-color:#eee}.ai-messages{display:flex;flex-direction:column;gap:12px;flex:1;padding:10px 0 16px}.ai-message{max-width:88%;padding:12px 14px;border-radius:15px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.ai-message.bot{background:#202025;border:1px solid var(--line);align-self:flex-start;border-top-left-radius:5px}.ai-message.user{background:#e9e9eb;color:#151518;align-self:flex-end;border-top-right-radius:5px}.ai-message small{display:block;font-size:10px;opacity:.65;margin-bottom:5px}.ai-compose{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:13px}.ai-compose input{flex:1;min-width:0}.ai-send{min-width:46px}.ai-suggestions{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.ai-suggestions button{font-size:11px;padding:7px 10px}.ai-side h3{font-size:13px;margin:0 0 8px}.ai-side .note{line-height:1.6}.ai-feature{padding:11px 0;border-bottom:1px solid var(--line)}.ai-feature:last-child{border:0}.ai-feature b{display:block;font-size:12px;margin-bottom:3px}.ai-feature span{font-size:11px;color:var(--muted)}.ai-disclaimer{font-size:10px;color:var(--muted);margin-top:10px;line-height:1.5}
-@media(max-width:760px){.ai-layout{grid-template-columns:1fr}.ai-chat{min-height:480px}.ai-side{order:2}}
+.insight-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}.insight-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.insight-cards .card{padding:14px}.insight-layout{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:13px 0}.insight-list{margin:0;padding-left:19px}.insight-list li{margin:9px 0;color:var(--text)}.insight-list small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.insight-callout{padding:13px;border:1px solid var(--line);border-radius:12px;background:#101012;margin:10px 0}.insight-callout strong{display:block;margin-bottom:4px}.insight-callout p{margin:0;color:var(--muted);font-size:12px}.insight-stat{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.insight-stat:last-child{border-bottom:0}.insight-stat span{color:var(--muted)}.insight-tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 8px;font-size:10px;color:var(--muted)}
+@media(max-width:760px){.insight-cards{grid-template-columns:1fr 1fr}.insight-layout{grid-template-columns:1fr}}
+@media(max-width:390px){.insight-cards{grid-template-columns:1fr}}
 
+/* ===== V5: Setelan, My Journal, Habit Tracker ===== */
+[hidden]{display:none!important}
+textarea{font:inherit;width:100%;background:#0f0f11;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 11px;outline:none;resize:vertical;min-height:150px;line-height:1.6}textarea:focus{border-color:#777}
+.cards.n3{grid-template-columns:repeat(3,1fr)}.bottom.single{grid-template-columns:1fr}
+.fs-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.fs-row:last-child{border:0}.fs-row b{display:block}.fs-row .meta{margin-top:2px}.fs-locked{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 9px;white-space:nowrap}
+.toggle{position:relative;flex:none;width:48px;height:28px;padding:0;border-radius:99px;border:1px solid var(--line);background:#101012;transition:background .15s,border-color .15s}.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}.toggle[aria-checked="true"]{background:#173025;border-color:#2f6b4c}.toggle[aria-checked="true"]::after{transform:translateX(20px);background:var(--green)}
+.toggle:focus-visible,.mood-btn:focus-visible,.habit-dot:focus-visible{outline:2px solid #bbb;outline-offset:2px}
+.mood-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.mood-btn{border:1px solid var(--line);background:#101012;color:var(--muted);border-radius:10px;padding:8px 2px;font-size:10px;line-height:1.3}.mood-btn span{display:block;font-size:22px}.mood-btn.active{border-color:#eee;background:var(--panel2);color:var(--text)}
+.journal-entry{padding:15px 0;border-bottom:1px solid var(--line)}.journal-entry:last-child{border:0}.journal-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.journal-mood{font-size:24px;line-height:1}.journal-title{font-weight:750;margin:2px 0 0}.journal-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0;color:#d8d8dc;line-height:1.65}
+.habit{padding:15px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.habit-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.habit-name{font-weight:750;overflow-wrap:anywhere}.habit-streak{font-size:11px;color:var(--muted);white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.habit-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0 10px}.habit-day{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:var(--muted)}.habit-day.today span{color:var(--text);font-weight:700}.habit-dot{width:100%;max-width:40px;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:#101012;color:transparent;font-size:15px;padding:0}.habit-dot.today{border-color:#aaa}.habit-dot.done{background:#173025;border-color:#2f6b4c;color:var(--green)}
+@media(max-width:760px){.cards.n3{grid-template-columns:repeat(2,1fr)}.cards.n3 .card:last-child{grid-column:1/-1}}
 </style></head>
 <body><div class="wrap">
 <header><div><div class="brand">RICO <span>FINANCE</span></div><div class="sub">PERSONAL MONEY TRACKER</div></div><div class="actions"><button class="btn" id="export">Export CSV</button><button class="btn" id="backup">Backup</button><button class="btn" id="restore">Restore</button><input id="restoreFile" type="file" accept="application/json" hidden></div></header>
 <h1>Keuangan harian.</h1><p class="lead">Satu tempat untuk mencatat, mengatur, dan memantau uangmu.</p>
-<div class="cards">
+<div class="cards" id="topCards">
 <div class="card"><div class="kicker">TOTAL KEKAYAAN / SALDO</div><div class="amount" id="totalBalance">Rp0</div></div>
 <div class="card"><div class="kicker">PEMASUKAN BULAN INI</div><div class="amount green" id="monthIncome">Rp0</div></div>
 <div class="card"><div class="kicker">PENGELUARAN BULAN INI</div><div class="amount red" id="monthExpense">Rp0</div></div>
-<div class="card"><div class="kicker">SISA ANGGARAN BULAN INI</div><div class="amount" id="budgetLeft">Belum diatur</div></div>
+<div class="card" id="budgetCard"><div class="kicker">SISA ANGGARAN BULAN INI</div><div class="amount" id="budgetLeft">Belum diatur</div></div>
 </div>
 <nav class="tabs">
-<button class="btn tab active" data-tab="overview">Overview</button><button class="btn tab" data-tab="transactions">Transaksi</button><button class="btn tab" data-tab="accounts">Rekening & saldo</button><button class="btn tab" data-tab="goals">Target tabungan</button><button class="btn tab" data-tab="budget">Anggaran</button><button class="btn tab" data-tab="analytics">Analytics</button><button class="btn tab" data-tab="wealth">Kekayaan</button><button class="btn tab" data-tab="rico-ai">Rico AI ✦</button>
+<button class="btn tab active" data-tab="overview">Overview</button><button class="btn tab" data-tab="transactions">Transaksi</button><button class="btn tab" data-tab="accounts">Rekening & saldo</button><button class="btn tab" data-tab="goals">Target tabungan</button><button class="btn tab" data-tab="budget">Anggaran</button><button class="btn tab" data-tab="analytics">Analytics</button><button class="btn tab" data-tab="insight">Financial Insight</button><button class="btn tab" data-tab="wealth">Kekayaan</button><button class="btn tab" data-tab="journal">My Journal</button><button class="btn tab" data-tab="habits">Habit Tracker</button><button class="btn tab" data-tab="settings">⚙ Setelan</button>
 </nav>
 <section class="section active" id="overview">
 <div class="two">
 <div class="panel"><h2>Tambah transaksi</h2><div class="switch"><button id="incomeBtn" class="active income">＋ Pemasukan</button><button id="expenseBtn">－ Pengeluaran</button></div>
 <form id="txForm"><label>Nominal (Rp)</label><input id="amount" type="number" min="1" step="1" placeholder="Contoh: 25000" required><label>Keterangan</label><input id="desc" maxlength="70" placeholder="Contoh: uang saku, makan, gaji" required><div class="row2"><div><label>Kategori</label><select id="category"></select></div><div><label>Tanggal</label><input id="date" type="date" required></div></div><label>Akun</label><select id="account"></select><button class="btn primary full" id="saveTx">Simpan transaksi</button><button type="button" class="btn full" id="cancelEdit" hidden>Batal edit</button></form><p class="note">Masukkan saldo awal tiap akun di tab Rekening & saldo. Jangan masukkan saldo awal sebagai pemasukan lagi agar tidak terhitung ganda.</p></div>
-<div class="panel"><div class="panel-head"><h2>Transaksi terbaru</h2><button class="btn small" data-goto="transactions">Lihat semua</button></div><div id="recent"></div></div>
+<div class="panel"><div class="panel-head"><h2>Transaksi terbaru</h2><button class="btn small" id="seeAllTx" data-goto="transactions">Lihat semua</button></div><div id="recent"></div></div>
 </div>
-<div class="bottom"><div class="panel"><h2>Posisi saldo tiap akun</h2><div id="accountMini"></div></div><div class="panel"><h2>Progress target tabungan</h2><div id="goalMini"></div></div></div>
+<div class="bottom" id="overviewBottom"><div class="panel" id="accountPanel"><h2>Posisi saldo tiap akun</h2><div id="accountMini"></div></div><div class="panel" id="goalPanel"><h2>Progress target tabungan</h2><div id="goalMini"></div></div></div>
 </section>
 <section class="section" id="transactions"><div class="panel"><h2>Semua transaksi</h2><div class="toolbar"><input id="search" placeholder="Cari keterangan, kategori, akun..."><select id="monthFilter"><option value="all">Semua bulan</option></select><select id="typeFilter"><option value="all">Semua jenis</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div><div id="allTx"></div></div></section>
 <section class="section" id="accounts">
@@ -98,28 +110,49 @@ footer{text-align:center;color:#666;font-size:11px;margin-top:26px}
 <div class="panel"><h2>Ringkasan periode</h2><div id="analyticsSummary"></div></div>
 </div>
 </section>
-<section class="section" id="wealth"><div class="bottom"><div class="panel"><h2>Perkembangan kekayaan</h2><p class="note">Estimasi saldo total di akhir setiap bulan, dihitung dari saldo awal akun dan transaksi yang tercatat.</p><div id="wealthChart"></div></div><div class="panel"><h2>Ringkasan pengeluaran bulan ini</h2><div id="categoryChart"></div></div></div><div class="panel" style="margin-top:13px"><h2>Rekap enam bulan terakhir</h2><div id="monthlyReport"></div></div></section>
 
-<section class="section" id="rico-ai">
-<div class="ai-layout">
- <div class="panel ai-chat">
-  <div class="ai-top"><div class="ai-brand"><div class="ai-avatar">R</div><div><strong>Rico AI</strong><div class="ai-status">Mode pratinjau · belum terhubung</div></div></div><button class="btn small" id="clearAiChat">Bersihkan</button></div>
-  <div class="ai-mode" aria-label="Pilih mode Rico AI"><button type="button" class="active" data-ai-mode="finance">Keuangan</button><button type="button" data-ai-mode="general">Umum</button></div>
-  <div class="ai-messages" id="aiMessages" aria-live="polite"><div class="ai-message bot"><small>RICO AI</small>Halo! Aku Rico AI. Nantinya kamu bisa ngobrol soal keuangan pribadi maupun berbagai topik umum di sini.
-
-Pilih mode dan coba salah satu pertanyaan di bawah, ya.</div></div>
-  <div class="ai-suggestions" id="aiSuggestions"><button class="btn small" type="button" data-ai-prompt="Bagaimana cara membagi uang saku supaya bisa menabung?">Cara membagi uang saku</button><button class="btn small" type="button" data-ai-prompt="Jelaskan perbedaan RDPU, obligasi, dan saham dengan sederhana.">Belajar investasi</button><button class="btn small" type="button" data-ai-prompt="Bantu aku membuat target tabungan.">Buat target tabungan</button></div>
-  <form class="ai-compose" id="aiForm"><input id="aiInput" maxlength="1000" placeholder="Tulis pertanyaanmu di sini..." autocomplete="off" required><button class="btn primary ai-send" type="submit" aria-label="Kirim pesan">➤</button></form>
-  <p class="ai-disclaimer">Pratinjau antarmuka saja. Pesan belum dikirim ke layanan AI dan jawaban otomatis belum aktif.</p>
+<section class="section" id="insight">
+ <div class="panel">
+  <div class="insight-intro">
+   <div><h2 style="margin-bottom:3px">Financial Insight</h2><div class="meta">Analisis cerdas dari transaksi yang kamu catat, langsung di perangkatmu.</div></div>
+   <div style="min-width:170px"><label for="insightMonth" style="margin-top:0">Periode analisis</label><select id="insightMonth" aria-label="Pilih bulan untuk Financial Insight"></select></div>
+  </div>
+  <div class="insight-callout"><strong>Catatan transparansi</strong><p>Insight ini dihitung otomatis dari data RICO FINANCE di browser. Bukan AI cloud dan bukan sinkronisasi rekening bank. Hasil hanya seakurat transaksi yang kamu masukkan.</p></div>
+  <div class="insight-cards">
+   <div class="card"><div class="kicker">ARUS KAS BERSIH</div><div class="amount" id="fiNet">—</div><div class="metric-change" id="fiNetNote">Menunggu data</div></div>
+   <div class="card"><div class="kicker">RASIO PENGELUARAN</div><div class="amount" id="fiExpenseRate">—</div><div class="metric-change">Pengeluaran dibanding pemasukan</div></div>
+   <div class="card"><div class="kicker">TRANSAKSI TERBESAR</div><div class="amount" id="fiLargest">—</div><div class="metric-change" id="fiLargestNote">Pengeluaran tertinggi</div></div>
+  </div>
+  <div class="insight-layout">
+   <div class="panel"><h2>Analisis periode</h2><div id="fiSummary"><div class="empty">Tambahkan transaksi untuk memulai analisis.</div></div></div>
+   <div class="panel"><h2>Perbandingan bulan sebelumnya</h2><div id="fiComparison"><div class="empty">Belum ada data yang cukup untuk dibandingkan.</div></div></div>
+  </div>
+  <div class="insight-layout">
+   <div class="panel"><h2>Pola pengeluaran</h2><div id="fiCategories"><div class="empty">Belum ada data pengeluaran.</div></div></div>
+   <div class="panel"><h2>Rekomendasi keuangan</h2><div id="fiRecommendations"><div class="empty">Rekomendasi akan muncul setelah ada transaksi.</div></div></div>
+  </div>
+  <div class="note">Penting: transaksi transfer antar-rekening tidak dihitung sebagai pemasukan atau pengeluaran. Saldo awal juga tidak dianggap sebagai pemasukan.</div>
  </div>
- <aside class="panel ai-side"><h2>Tentang Rico AI</h2><p class="note">Satu asisten untuk membantu memahami keuangan dan menjawab pertanyaan sehari-hari.</p>
-  <div class="ai-feature"><b>✦ Asisten keuangan</b><span>Anggaran, tabungan, investasi, dan analisis pengeluaran.</span></div>
-  <div class="ai-feature"><b>◉ Chatbot umum</b><span>Belajar, mencari ide, menerangkan konsep, dan diskusi.</span></div>
-  <div class="ai-feature"><b>⌁ Terhubung ke datamu</b><span>Nantinya hanya setelah kamu memberi izin untuk membagikan ringkasan keuangan.</span></div>
-  <div class="insight"><strong>Privasi dulu</strong><p>API key akan disimpan di server, bukan di file website. Data keuangan tidak akan dikirim tanpa persetujuan.</p></div>
- </aside>
-</div>
 </section>
+<section class="section" id="wealth"><div class="bottom"><div class="panel"><h2>Perkembangan kekayaan</h2><p class="note">Estimasi saldo total di akhir setiap bulan, dihitung dari saldo awal akun dan transaksi yang tercatat.</p><div id="wealthChart"></div></div><div class="panel"><h2>Ringkasan pengeluaran bulan ini</h2><div id="categoryChart"></div></div></div><div class="panel" style="margin-top:13px"><h2>Rekap enam bulan terakhir</h2><div id="monthlyReport"></div></div></section>
+<section class="section" id="journal"><div class="two">
+<div class="panel"><h2 id="jFormTitle">Tulis jurnal</h2>
+<form id="journalForm"><label for="jDate">Tanggal</label><input id="jDate" type="date" required><label>Mood hari ini</label><div class="mood-picker" id="moodPicker"></div><label for="jTitle">Judul (opsional)</label><input id="jTitle" maxlength="80" placeholder="Contoh: Hari yang panjang"><label for="jText">Dear diary…</label><textarea id="jText" required placeholder="Dear diary, hari ini aku…"></textarea><button class="btn primary full" id="saveJournal">Simpan jurnal</button><button type="button" class="btn full" id="cancelJournal" hidden>Batal edit</button></form>
+<p class="note">Jurnal tersimpan di browser perangkat ini dan ikut masuk ke Backup.</p></div>
+<div class="panel"><div class="panel-head"><h2>Catatan harianmu</h2><span class="meta" id="journalCount"></span></div>
+<div class="toolbar"><input id="jSearch" placeholder="Cari judul atau isi jurnal..."><select id="jMoodFilter" aria-label="Filter mood"><option value="all">Semua mood</option></select></div>
+<div id="journalList"></div></div>
+</div></section>
+<section class="section" id="habits"><div class="two">
+<div class="panel"><h2>Tambah kebiasaan</h2>
+<form id="habitForm"><label for="habitName">Nama kebiasaan</label><input id="habitName" maxlength="40" placeholder="Contoh: Minum air 8 gelas" required><label for="habitIcon">Ikon</label><select id="habitIcon"></select><button class="btn primary full">Tambah kebiasaan</button></form>
+<hr class="form-divider"><h2>Hari ini</h2><div id="habitToday"></div></div>
+<div class="panel"><h2>Kebiasaanmu</h2><div class="meta">Ketuk lingkaran untuk menandai selesai. Kamu juga bisa mengisi 6 hari sebelumnya.</div><div id="habitList"></div></div>
+</div></section>
+<section class="section" id="settings"><div class="two">
+<div class="panel"><h2>Kelola fitur</h2><p class="note" style="margin-top:0">Nyalakan fitur yang kamu pakai dan matikan yang tidak. Tab fitur yang dimatikan akan disembunyikan.</p><p class="note">Mematikan fitur tidak menghapus datanya. Saat dinyalakan lagi, semuanya muncul kembali.</p><button class="btn full" id="enableAll">Nyalakan semua fitur</button></div>
+<div class="panel"><h2>Fitur aplikasi</h2><div id="featureList"></div></div>
+</div></section>
 <footer>RICO FINANCE · Data tersimpan secara lokal di browser perangkat ini.</footer>
 </div>
 <script>
@@ -130,12 +163,14 @@ const defaultAccountNames=['Cash','Bank Jago','SeaBank','DANA','GoPay','Bibit','
 const inCats=['Gaji / kerja','Uang saku','Penjualan','Hadiah','Investasi / bunga','Lainnya'];
 const outCats=['Makanan & minuman','Transportasi','Belanja','Pendidikan','Hiburan','Tagihan','Skincare / personal','Tabungan / investasi','Lainnya'];
 let data=JSON.parse(localStorage.getItem('ricoFinanceV2')||'{}');
-let tx=Array.isArray(data.tx)?data.tx:[], accountNames=Array.isArray(data.accounts)&&data.accounts.length?data.accounts:defaultAccountNames, transfers=Array.isArray(data.transfers)?data.transfers:[], openings=data.openings||Object.fromEntries(accountNames.map(a=>[a,0])), goals=Array.isArray(data.goals)?data.goals:[], budget=data.budget||0;
+let tx=Array.isArray(data.tx)?data.tx:[], accountNames=Array.isArray(data.accounts)&&data.accounts.length?data.accounts:defaultAccountNames, transfers=Array.isArray(data.transfers)?data.transfers:[], openings=data.openings||Object.fromEntries(accountNames.map(a=>[a,0])), goals=Array.isArray(data.goals)?data.goals:[], budget=data.budget||0, journal=Array.isArray(data.journal)?data.journal:[], habits=(Array.isArray(data.habits)?data.habits:[]).map(normHabit), settings=(data.settings&&typeof data.settings==='object')?data.settings:{};
+settings.features=(settings.features&&typeof settings.features==='object')?settings.features:{};
 // Jaga kompatibilitas: akun lama yang masih dipakai transaksi tetap dimasukkan.
 tx.forEach(t=>{if(t.account&&!accountNames.includes(t.account))accountNames.push(t.account)});
 accountNames.forEach(a=>{if(openings[a]===undefined)openings[a]=0});
 let kind='income', editTxId=null, editGoalId=null, analyticsMonth=mk(today());
-function persist(){localStorage.setItem('ricoFinanceV2',JSON.stringify({version:3,tx,accounts:accountNames,transfers,openings,goals,budget}))}
+function snapshot(){return {version:4,tx,accounts:accountNames,transfers,openings,goals,budget,journal,habits,settings}}
+function persist(){localStorage.setItem('ricoFinanceV2',JSON.stringify(snapshot()))}
 function accountBalance(a){let activity=tx.filter(t=>t.account===a).reduce((s,t)=>s+(t.kind==='income'?Number(t.amount):-Number(t.amount)),0);let moved=transfers.reduce((s,t)=>s+(t.to===a?Number(t.amount):0)-(t.from===a?Number(t.amount):0),0);return (Number(openings[a])||0)+activity+moved}
 function total(){return accountNames.reduce((s,a)=>s+accountBalance(a),0)}
 function monthTx(){return tx.filter(t=>mk(t.date)===mk(today()))}
@@ -190,25 +225,123 @@ function renderAnalytics(){
  $('analyticsInsight').innerHTML=`<strong>Insight keuangan</strong><p>${esc(insight)}</p>`;
  $('analyticsSummary').innerHTML=`<div class="tableline"><span>Jumlah transaksi</span><b>${selected.length}</b></div><div class="tableline"><span>Rata-rata pengeluaran per transaksi</span><b>${money(selected.filter(t=>t.kind==='expense').length?expense/selected.filter(t=>t.kind==='expense').length:0)}</b></div><div class="tableline"><span>Selisih pemasukan dan pengeluaran</span><b class="${net>=0?'green':'red'}">${money(net)}</b></div>`;
 }
-function render(){let mt=monthTx(),inc=sum(mt,'income'),out=sum(mt,'expense');$('totalBalance').textContent=money(total());$('monthIncome').textContent=money(inc);$('monthExpense').textContent=money(out);renderTransactions();renderAccounts();renderGoals();renderBudget();renderCharts();renderAnalytics()}
+
+function previousMonthKey(key){const [y,m]=key.split('-').map(Number);const d=new Date(y,m-2,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function insightMonthLabel(key){return new Date(key+'-02T00:00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'})}
+function renderFinancialInsight(){
+ const keys=[...new Set([mk(today()),...tx.map(t=>mk(t.date))])].sort().reverse();
+ const select=$('insightMonth'),old=select.value;
+ select.innerHTML=keys.map(k=>`<option value="${k}">${insightMonthLabel(k)}</option>`).join('');
+ const chosen=keys.includes(old)?old:(keys.includes(analyticsMonth)?analyticsMonth:mk(today()));select.value=chosen;
+ const rows=tx.filter(t=>mk(t.date)===chosen),income=sum(rows,'income'),expense=sum(rows,'expense'),net=income-expense;
+ const expenses=rows.filter(t=>t.kind==='expense').sort((a,b)=>Number(b.amount)-Number(a.amount));
+ const incomeRows=rows.filter(t=>t.kind==='income');
+ const ratio=income>0?expense/income*100:null;
+ $('fiNet').textContent=money(net);$('fiNet').className='amount '+(rows.length?(net>=0?'green':'red'):'');
+ $('fiNetNote').textContent=rows.length?`${incomeRows.length} pemasukan · ${expenses.length} pengeluaran`:'Belum ada transaksi';
+ $('fiExpenseRate').textContent=ratio===null?'—':ratio.toFixed(1)+'%';
+ $('fiLargest').textContent=expenses.length?money(expenses[0].amount):'—';
+ $('fiLargestNote').textContent=expenses.length?`${esc(expenses[0].desc)} · ${esc(expenses[0].category)}`:'Belum ada pengeluaran';
+ if(!rows.length){$('fiSummary').innerHTML='<div class="empty">Tidak ada transaksi tercatat pada periode ini. Pilih bulan lain atau tambahkan transaksi.</div>';$('fiCategories').innerHTML='<div class="empty">Belum ada data pengeluaran.</div>';$('fiRecommendations').innerHTML='<div class="empty">Masukkan transaksi agar rekomendasi bisa dibuat.</div>'}
+ else {
+  const avg=expenses.length?expense/expenses.length:0;
+  const top=Object.entries(expenses.reduce((o,t)=>(o[t.category]=(o[t.category]||0)+Number(t.amount),o),{})).sort((a,b)=>b[1]-a[1]);
+  $('fiSummary').innerHTML=`<div class="insight-stat"><span>Total pemasukan</span><b class="green">${money(income)}</b></div><div class="insight-stat"><span>Total pengeluaran</span><b class="red">${money(expense)}</b></div><div class="insight-stat"><span>Selisih bersih</span><b class="${net>=0?'green':'red'}">${money(net)}</b></div><div class="insight-stat"><span>Rata-rata pengeluaran/transaksi</span><b>${money(avg)}</b></div><div class="insight-stat"><span>Jumlah transaksi</span><b>${rows.length}</b></div>`;
+  $('fiCategories').innerHTML=top.length?top.slice(0,5).map(([name,value],i)=>`<div class="category-row"><span>${esc(name)}</span><div class="category-track"><div class="category-fill" style="width:${value/top[0][1]*100}%"></div></div><b>${money(value)}</b></div>`).join(''):'<div class="empty">Belum ada pengeluaran.</div>';
+  const tips=[];
+  if(income>0&&net<0)tips.push(['Perhatikan arus kas','Pengeluaran lebih besar daripada pemasukan. Tinjau kebutuhan yang bisa ditunda sebelum menambah pengeluaran baru.']);
+  if(top.length&&expense>0&&top[0][1]/expense>=0.4)tips.push(['Fokus pada kategori terbesar',`${esc(top[0][0])} menyumbang ${(top[0][1]/expense*100).toFixed(1)}% dari seluruh pengeluaran. Coba tetapkan batas mingguan untuk kategori ini.`]);
+  if(budget>0){const pct=expense/budget*100;if(pct>100)tips.push(['Anggaran terlampaui',`Pengeluaran sudah ${pct.toFixed(1)}% dari anggaran. Kurangi pengeluaran non-prioritas untuk sisa periode.`]);else if(pct>=80)tips.push(['Anggaran mulai menipis',`Anggaran sudah terpakai ${pct.toFixed(1)}%. Pantau transaksi berikutnya agar tidak melewati batas.`]);else tips.push(['Anggaran masih terkendali',`Pengeluaran memakai ${pct.toFixed(1)}% dari anggaran yang kamu tetapkan.`])}
+  if(income>0&&net>0)tips.push(['Jaga surplus',`Masih ada selisih positif ${money(net)}. Pertimbangkan menyisihkan sebagian sesuai kebutuhan dan target tabunganmu.`]);
+  if(!income&&expense>0)tips.push(['Lengkapi data pemasukan','Belum ada pemasukan tercatat pada bulan ini. Jika memang ada, masukkan agar analisis arus kas lebih akurat.']);
+  if(!tips.length)tips.push(['Terus catat transaksi','Tambahkan transaksi secara konsisten agar pola dan rekomendasi keuangan semakin berguna.']);
+  $('fiRecommendations').innerHTML=tips.slice(0,3).map((t,i)=>`<div class="insight-callout"><strong>${i+1}. ${t[0]}</strong><p>${t[1]}</p></div>`).join('');
+ }
+ const prev=previousMonthKey(chosen),prevRows=tx.filter(t=>mk(t.date)===prev);
+ if(prevRows.length){const pi=sum(prevRows,'income'),pe=sum(prevRows,'expense'),pn=pi-pe;const delta=expense-pe,deltaText=delta===0?'Tidak berubah':`${delta>0?'+':''}${money(delta)} (${pe>0?(delta/pe*100).toFixed(1)+'%':'basis sebelumnya Rp0'})`;$('fiComparison').innerHTML=`<div class="meta">${insightMonthLabel(prev)} dibanding ${insightMonthLabel(chosen)}</div><div class="insight-stat"><span>Pemasukan sebelumnya</span><b>${money(pi)}</b></div><div class="insight-stat"><span>Pengeluaran sebelumnya</span><b>${money(pe)}</b></div><div class="insight-stat"><span>Arus kas bersih sebelumnya</span><b class="${pn>=0?'green':'red'}">${money(pn)}</b></div><div class="insight-stat"><span>Perubahan pengeluaran</span><b class="${delta>0?'red':'green'}">${deltaText}</b></div>`}
+ else $('fiComparison').innerHTML=`<div class="empty">Belum ada transaksi tercatat untuk ${insightMonthLabel(prev)}. Perbandingan belum bisa dibuat; ini bukan berarti pengeluaran bulan sebelumnya Rp0.</div>`;
+}
+
+function render(){let mt=monthTx(),inc=sum(mt,'income'),out=sum(mt,'expense');$('totalBalance').textContent=money(total());$('monthIncome').textContent=money(inc);$('monthExpense').textContent=money(out);renderTransactions();renderAccounts();renderGoals();renderBudget();renderCharts();renderAnalytics();renderFinancialInsight();renderJournal();renderHabits();renderSettings();applyFeatures()}
 function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.tab));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
-$('analyticsMonth').onchange=()=>{analyticsMonth=$('analyticsMonth').value;renderAnalytics()};$('incomeBtn').onclick=()=>setKind('income');$('expenseBtn').onclick=()=>setKind('expense');$('search').oninput=renderTransactions;$('monthFilter').onchange=renderTransactions;$('typeFilter').onchange=renderTransactions;$('date').value=today();
-$('backup').onclick=()=>download('rico-finance-backup.json',JSON.stringify({version:3,tx,accounts:accountNames,transfers,openings,goals,budget},null,2),'application/json');
-$('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.tx)||!d.openings||!Array.isArray(d.goals))throw 0;if(confirm('Pulihkan backup? Data saat ini akan diganti.')){tx=d.tx;accountNames=Array.isArray(d.accounts)&&d.accounts.length?d.accounts:defaultAccountNames;tx.forEach(t=>{if(t.account&&!accountNames.includes(t.account))accountNames.push(t.account)});transfers=Array.isArray(d.transfers)?d.transfers:[];openings=d.openings;accountNames.forEach(a=>{if(openings[a]===undefined)openings[a]=0});goals=d.goals;budget=Number(d.budget)||0;persist();render()}}catch{alert('File backup tidak valid.')}e.target.value=''};
+$('analyticsMonth').onchange=()=>{analyticsMonth=$('analyticsMonth').value;renderAnalytics()};$('insightMonth').onchange=renderFinancialInsight;$('incomeBtn').onclick=()=>setKind('income');$('expenseBtn').onclick=()=>setKind('expense');$('search').oninput=renderTransactions;$('monthFilter').onchange=renderTransactions;$('typeFilter').onchange=renderTransactions;$('date').value=today();
+$('backup').onclick=()=>download('rico-finance-backup.json',JSON.stringify(snapshot(),null,2),'application/json');
+$('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.tx)||!d.openings||!Array.isArray(d.goals))throw 0;if(confirm('Pulihkan backup? Data saat ini akan diganti.')){tx=d.tx;accountNames=Array.isArray(d.accounts)&&d.accounts.length?d.accounts:defaultAccountNames;tx.forEach(t=>{if(t.account&&!accountNames.includes(t.account))accountNames.push(t.account)});transfers=Array.isArray(d.transfers)?d.transfers:[];openings=d.openings;accountNames.forEach(a=>{if(openings[a]===undefined)openings[a]=0});goals=d.goals;budget=Number(d.budget)||0;if(Array.isArray(d.journal))journal=d.journal;if(Array.isArray(d.habits))habits=d.habits.map(normHabit);if(d.settings&&typeof d.settings==='object'){settings=d.settings;settings.features=(settings.features&&typeof settings.features==='object')?settings.features:{}}persist();render();renderSettings()}}catch{alert('File backup tidak valid.')}e.target.value=''};
 $('export').onclick=()=>{let rows=[['Tanggal','Jenis','Keterangan','Kategori','Akun','Nominal'],...tx.map(t=>[t.date,t.kind==='income'?'Pemasukan':'Pengeluaran',t.desc,t.category,t.account,t.amount]),...transfers.map(t=>[t.date,'Transfer',t.note||'Transfer antar-dompet','Transfer',`${t.from} → ${t.to}`,t.amount])];download('rico-finance.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8')};
 function download(n,c,m){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([c],{type:m}));a.href=u;a.download=n;a.click();URL.revokeObjectURL(u)}
+/* ===== V5: Setelan, My Journal, Habit Tracker ===== */
+const FEATURES=[
+{id:'transactions',name:'Transaksi',desc:'Daftar semua transaksi dengan pencarian dan filter.'},
+{id:'accounts',name:'Rekening & saldo',desc:'Dompet, saldo awal, dan transfer antar-dompet.'},
+{id:'goals',name:'Target tabungan',desc:'Pantau progress target menabung.'},
+{id:'budget',name:'Anggaran',desc:'Batas pengeluaran bulanan dan sisa anggaran.'},
+{id:'analytics',name:'Analytics',desc:'Grafik pemasukan dan pengeluaran per bulan.'},
+{id:'insight',name:'Financial Insight',desc:'Analisis dan rekomendasi dari transaksimu.'},
+{id:'wealth',name:'Kekayaan',desc:'Perkembangan saldo total tiap bulan.'},
+{id:'journal',name:'My Journal',desc:'Buku harian pribadi lengkap dengan mood.'},
+{id:'habits',name:'Habit Tracker',desc:'Centang kebiasaan harian dan pantau streak.'}
+];
+const MOODS=[{k:'happy',e:'😄',l:'Senang'},{k:'calm',e:'🙂',l:'Tenang'},{k:'neutral',e:'😐',l:'Biasa'},{k:'sad',e:'😔',l:'Sedih'},{k:'angry',e:'😠',l:'Kesal'}];
+const HABIT_ICONS=['✅','💧','📚','🏃','🧘','😴','🥗','💪','🙏','✍️','🦷','🎧'];
+let jMood='calm', editJournalId=null;
+const isOn=id=>settings.features[id]!==false;
+const fmtDate=d=>d.toLocaleDateString('en-CA');
+const longDate=s=>new Date(s+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
-// Rico AI UI preview. This does not call an AI service yet.
-let aiMode='finance';
-function addAiMessage(role,content){const box=document.createElement('div');box.className='ai-message '+role;const who=document.createElement('small');who.textContent=role==='user'?'KAMU':'RICO AI';box.appendChild(who);box.appendChild(document.createTextNode(content));$('aiMessages').appendChild(box);$('aiMessages').scrollTop=$('aiMessages').scrollHeight;}
-document.querySelectorAll('[data-ai-mode]').forEach(btn=>btn.addEventListener('click',()=>{aiMode=btn.dataset.aiMode;document.querySelectorAll('[data-ai-mode]').forEach(b=>b.classList.toggle('active',b===btn));$('aiSuggestions').innerHTML=(aiMode==='finance'?[['Cara membagi uang saku','Bagaimana cara membagi uang saku supaya bisa menabung?'],['Belajar investasi','Jelaskan perbedaan RDPU, obligasi, dan saham dengan sederhana.'],['Buat target tabungan','Bantu aku membuat target tabungan.']]:[['Belajar bahasa Inggris','Bantu aku latihan bahasa Inggris dari level menengah.'],['Jelaskan teknologi','Jelaskan cara kerja internet dengan bahasa sederhana.'],['Cari ide proyek','Kasih aku ide proyek sederhana untuk belajar teknologi.']]).map(([label,prompt])=>`<button class="btn small" type="button" data-ai-prompt="${esc(prompt)}">${esc(label)}</button>`).join('');}));
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ai-prompt]');if(b){$('aiInput').value=b.dataset.aiPrompt;$('aiInput').focus();}});
-$('aiForm').addEventListener('submit',e=>{e.preventDefault();const value=$('aiInput').value.trim();if(!value)return;addAiMessage('user',value);$('aiInput').value='';addAiMessage('bot',`Pertanyaanmu sudah masuk ke pratinjau Rico AI (${aiMode==='finance'?'mode keuangan':'mode umum'}).
+/* Setelan */
+function renderSettings(){
+ $('featureList').innerHTML='<div class="fs-row"><div><b>Overview</b><div class="meta">Ringkasan saldo dan tambah transaksi.</div></div><span class="fs-locked">Selalu aktif</span></div>'+
+ FEATURES.map(f=>`<div class="fs-row"><div><b>${esc(f.name)}</b><div class="meta">${esc(f.desc)}</div></div><button type="button" class="toggle" role="switch" aria-label="${esc(f.name)}" aria-checked="${isOn(f.id)}" data-feature="${f.id}"></button></div>`).join('');
+}
+function applyFeatures(){
+ FEATURES.forEach(f=>{const tab=document.querySelector(`.tab[data-tab="${f.id}"]`);if(tab)tab.hidden=!isOn(f.id)});
+ const act=document.querySelector('.section.active');
+ if(act&&act.id!=='overview'&&act.id!=='settings'&&!isOn(act.id))go('overview');
+ $('budgetCard').hidden=!isOn('budget');
+ $('topCards').classList.toggle('n3',!isOn('budget'));
+ $('accountPanel').hidden=!isOn('accounts');$('goalPanel').hidden=!isOn('goals');
+ const shown=[isOn('accounts'),isOn('goals')].filter(Boolean).length;
+ $('overviewBottom').hidden=shown===0;$('overviewBottom').classList.toggle('single',shown===1);
+ $('seeAllTx').hidden=!isOn('transactions');
+}
+$('featureList').onclick=e=>{const b=e.target.closest('[data-feature]');if(!b)return;const id=b.dataset.feature;settings.features[id]=!isOn(id);persist();renderSettings();applyFeatures()};
+$('enableAll').onclick=()=>{settings.features={};persist();renderSettings();applyFeatures()};
 
-Layanan AI belum dihubungkan, jadi aku belum bisa memberikan jawaban sungguhan. Tahap berikutnya adalah menyiapkan backend yang aman dan menghubungkan model AI.`);});
-$('clearAiChat').addEventListener('click',()=>{$('aiMessages').innerHTML='';addAiMessage('bot','Chat pratinjau dibersihkan. Silakan mulai percakapan baru.');});
+/* My Journal */
+function renderMoodPicker(){$('moodPicker').innerHTML=MOODS.map(m=>`<button type="button" class="mood-btn${m.k===jMood?' active':''}" data-mood="${m.k}" aria-pressed="${m.k===jMood}"><span>${m.e}</span>${m.l}</button>`).join('')}
+$('moodPicker').onclick=e=>{const b=e.target.closest('[data-mood]');if(!b)return;jMood=b.dataset.mood;renderMoodPicker()};
+function resetJournalForm(){editJournalId=null;$('journalForm').reset();$('jDate').value=today();jMood='calm';renderMoodPicker();$('jFormTitle').textContent='Tulis jurnal';$('saveJournal').textContent='Simpan jurnal';$('cancelJournal').hidden=true}
+function renderJournal(){
+ const sel=$('jMoodFilter'),prev=sel.value;
+ sel.innerHTML='<option value="all">Semua mood</option>'+MOODS.map(m=>`<option value="${m.k}">${m.e} ${m.l}</option>`).join('');sel.value=MOODS.some(m=>m.k===prev)?prev:'all';
+ const q=$('jSearch').value.toLowerCase(),mf=sel.value;
+ const list=[...journal].sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))).filter(j=>(mf==='all'||j.mood===mf)&&`${j.title||''} ${j.text}`.toLowerCase().includes(q));
+ $('journalCount').textContent=journal.length?journal.length+' catatan':'';
+ $('journalList').innerHTML=list.length?list.map(j=>{const m=MOODS.find(x=>x.k===j.mood)||MOODS[1];return `<div class="journal-entry"><div class="journal-top"><div><div class="meta">${esc(longDate(j.date))} · ${m.l}</div>${j.title?`<div class="journal-title">${esc(j.title)}</div>`:''}</div><div class="journal-mood" aria-hidden="true">${m.e}</div></div><p class="journal-text">${esc(j.text)}</p><div class="actions" style="margin-top:10px"><button class="btn small" onclick="editJournal('${j.id}')">Edit</button><button class="btn small danger" onclick="deleteJournal('${j.id}')">Hapus</button></div></div>`}).join(''):`<div class="empty">${journal.length?'Tidak ada catatan yang cocok.':'Belum ada catatan. Tulis jurnal pertamamu hari ini.'}</div>`;
+}
+function editJournal(id){const j=journal.find(x=>x.id===id);if(!j)return;editJournalId=id;$('jDate').value=j.date;jMood=j.mood||'calm';renderMoodPicker();$('jTitle').value=j.title||'';$('jText').value=j.text;$('jFormTitle').textContent='Edit jurnal';$('saveJournal').textContent='Update jurnal';$('cancelJournal').hidden=false;scrollTo({top:0,behavior:'smooth'})}
+function deleteJournal(id){if(confirm('Hapus catatan jurnal ini?')){journal=journal.filter(j=>j.id!==id);if(editJournalId===id)resetJournalForm();persist();renderJournal()}}
+$('journalForm').onsubmit=e=>{e.preventDefault();const text=$('jText').value.trim();if(!text)return;const j={id:editJournalId||String(Date.now()),date:$('jDate').value,mood:jMood,title:$('jTitle').value.trim(),text};if(editJournalId)journal=journal.map(x=>x.id===editJournalId?j:x);else journal.push(j);resetJournalForm();persist();renderJournal()};
+$('cancelJournal').onclick=resetJournalForm;$('jSearch').oninput=renderJournal;$('jMoodFilter').onchange=renderJournal;
 
+/* Habit Tracker */
+function normHabit(h){return {id:String(h.id),name:String(h.name||'Kebiasaan'),icon:h.icon||'✅',created:h.created||today(),done:Array.isArray(h.done)?[...new Set(h.done)]:[]}}
+function habitStreak(h){const s=new Set(h.done),d=new Date();if(!s.has(fmtDate(d)))d.setDate(d.getDate()-1);let n=0;while(s.has(fmtDate(d))){n++;d.setDate(d.getDate()-1)}return n}
+function habitRate(h){const since=Math.round((new Date(today()+'T00:00:00')-new Date(h.created+'T00:00:00'))/864e5)+1,span=Math.max(1,Math.min(30,since)),s=new Set(h.done);let n=0;for(let i=0;i<span;i++){const d=new Date();d.setDate(d.getDate()-i);if(s.has(fmtDate(d)))n++}return {n,span}}
+function renderHabits(){
+ const t=today(),days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+ const doneToday=habits.filter(h=>h.done.includes(t)).length;
+ $('habitToday').innerHTML=habits.length?`<div class="tableline"><span>Selesai hari ini</span><b>${doneToday} / ${habits.length}</b></div><div class="progress"><i style="width:${doneToday/habits.length*100}%;background:var(--green)"></i></div>`:'<div class="empty">Tambahkan kebiasaan pertamamu.</div>';
+ $('habitList').innerHTML=habits.length?habits.map(h=>{const st=habitStreak(h),r=habitRate(h),set=new Set(h.done);return `<div class="habit"><div class="habit-top"><div class="habit-name">${esc(h.icon)} ${esc(h.name)}</div><span class="habit-streak">${st>0?st+' hari berturut-turut':'Belum ada streak'}</span></div><div class="habit-days">${days.map(d=>{const k=fmtDate(d),on=set.has(k),isT=k===t;return `<div class="habit-day${isT?' today':''}"><button type="button" class="habit-dot${on?' done':''}${isT?' today':''}" aria-pressed="${on}" aria-label="${esc(h.name)}, ${esc(longDate(k))}" onclick="toggleHabit('${h.id}','${k}')">✓</button><span>${isT?'Hari ini':d.toLocaleDateString('id-ID',{weekday:'short'})}</span></div>`}).join('')}</div><div class="meta">${r.n} dari ${r.span} hari terakhir selesai (${Math.round(r.n/r.span*100)}%)</div><div class="actions" style="margin-top:9px"><button class="btn small" onclick="renameHabit('${h.id}')">Ganti nama</button><button class="btn small danger" onclick="deleteHabit('${h.id}')">Hapus</button></div></div>`}).join(''):'<div class="empty">Belum ada kebiasaan. Tambahkan lewat form di samping atau di atas.</div>';
+}
+function toggleHabit(id,date){const h=habits.find(x=>x.id===id);if(!h)return;h.done=h.done.includes(date)?h.done.filter(d=>d!==date):[...h.done,date];persist();renderHabits()}
+function renameHabit(id){const h=habits.find(x=>x.id===id);if(!h)return;const n=prompt('Nama baru kebiasaan:',h.name);if(n&&n.trim()){h.name=n.trim().slice(0,40);persist();renderHabits()}}
+function deleteHabit(id){const h=habits.find(x=>x.id===id);if(h&&confirm(`Hapus kebiasaan "${h.name}" beserta riwayat centangnya?`)){habits=habits.filter(x=>x.id!==id);persist();renderHabits()}}
+$('habitIcon').innerHTML=HABIT_ICONS.map(i=>`<option>${i}</option>`).join('');
+$('habitForm').onsubmit=e=>{e.preventDefault();const name=$('habitName').value.trim();if(!name)return;habits.push(normHabit({id:String(Date.now()),name,icon:$('habitIcon').value,created:today(),done:[]}));$('habitName').value='';persist();renderHabits()};
+
+renderMoodPicker();$('jDate').value=today();
 fillAccountSelect();setKind('income');render();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker registration failed:', err)));
