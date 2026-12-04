@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rico-finance-v6';
+const CACHE_NAME = 'rico-finance-v6-1';
 const APP_FILES = [
   './',
   './index.html',
@@ -7,7 +7,11 @@ const APP_FILES = [
   './icons/icon-512.png'
 ];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.all(APP_FILES.map(url => fetch(new Request(url, { cache: 'reload' })).then(res => cache.put(url, res))))
+    )
+  );
   self.skipWaiting();
 });
 self.addEventListener('activate', event => {
@@ -16,13 +20,14 @@ self.addEventListener('activate', event => {
   );
   self.clients.claim();
 });
+// Network-first: selalu coba ambil versi terbaru, cache hanya dipakai saat offline.
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
+    fetch(event.request, { cache: 'no-cache' }).then(response => {
       const copy = response.clone();
       caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
       return response;
-    }).catch(() => caches.match('./index.html')))
+    }).catch(() => caches.match(event.request).then(c => c || caches.match('./index.html')))
   );
 });
